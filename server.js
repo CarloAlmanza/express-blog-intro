@@ -44,11 +44,18 @@ app.get('/', (req, res) => {
     res.send('Server del mio blog');
 });
 
-// Rotta /bacheca
+// Rotta /bacheca con controllo (QUI!)
 app.get('/bacheca', (req, res) => {
+    if (posts.length === 0) {
+        return res.status(404).json({
+            error: "Nessun post trovato"
+        });
+    }
+
     res.json({
-        posts: posts,
-        totale: posts.length
+        success: true,
+        count: posts.length,
+        posts: posts
     });
 });
 
